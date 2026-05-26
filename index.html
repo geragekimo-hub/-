@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時光草地 | 國小教育筆記</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-deep: #2d5016;
+            --green-mid: #4a7c2f;
+            --green-soft: #7bab52;
+            --green-pale: #d4e8b8;
+            --cream: #faf8f2;
+            --earth: #8b6f47;
+            --earth-light: #c4a882;
+            --text-dark: #1a2010;
+            --text-mid: #3d4f28;
+            --text-light: #6b7c5a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 背景草地紋理 */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(123,171,82,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 90%, rgba(74,124,47,0.10) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 60% 40%, rgba(212,232,184,0.20) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 24px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 56px;
+            animation: fadeDown 0.8s ease both;
+        }
+
+        .site-badge {
+            display: inline-block;
+            background: var(--green-deep);
+            color: var(--green-pale);
+            font-size: 0.72rem;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            font-weight: 900;
+            color: var(--green-deep);
+            line-height: 1.15;
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .leaf-icon {
+            display: inline-block;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .tagline {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1.7;
+        }
+
+        .tagline strong {
+            color: var(--earth);
+            font-weight: 500;
+        }
+
+        /* 分隔線 */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 40px 0;
+            animation: fadeUp 0.8s ease 0.2s both;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--green-soft), transparent);
+        }
+        .divider-text {
+            font-size: 0.8rem;
+            color: var(--green-mid);
+            letter-spacing: 0.25em;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* 科目卡片區 */
+        .section-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeUp 0.8s ease 0.3s both;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 52px;
+        }
+
+        @media (max-width: 560px) {
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+
+        .quiz-card {
+            position: relative;
+            display: block;
+            text-decoration: none;
+            background: white;
+            border: 1.5px solid var(--green-pale);
+            border-radius: 18px;
+            padding: 28px 24px 24px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            overflow: hidden;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .quiz-card:nth-child(1) { animation-delay: 0.35s; }
+        .quiz-card:nth-child(2) { animation-delay: 0.45s; }
+        .quiz-card:nth-child(3) { animation-delay: 0.55s; }
+        .quiz-card:nth-child(4) { animation-delay: 0.65s; }
+
+        .quiz-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            border-radius: 18px 18px 0 0;
+        }
+
+        .quiz-card:nth-child(1)::before { background: linear-gradient(90deg, #4a7c2f, #7bab52); }
+        .quiz-card:nth-child(2)::before { background: linear-gradient(90deg, #2f7c6b, #52ab98); }
+        .quiz-card:nth-child(3)::before { background: linear-gradient(90deg, #7c4a2f, #ab7c52); }
+        .quiz-card:nth-child(4)::before { background: linear-gradient(90deg, #4a4a7c, #7c7cab); }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(45,80,22,0.12);
+            border-color: var(--green-soft);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card-subject {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--green-deep);
+            margin-bottom: 6px;
+        }
+
+        .card-version {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--earth);
+            background: rgba(196,168,130,0.15);
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.65;
+        }
+
+        .card-arrow {
+            position: absolute;
+            bottom: 20px;
+            right: 22px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--green-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .quiz-card:hover .card-arrow {
+            background: var(--green-soft);
+            transform: translateX(3px);
+        }
+
+        /* 資源區 */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .resources-grid { grid-template-columns: 1fr; }
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid #e8ede0;
+            background: white;
+            transition: background 0.2s, border-color 0.2s;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .resource-link:nth-child(1) { animation-delay: 0.7s; }
+        .resource-link:nth-child(2) { animation-delay: 0.78s; }
+        .resource-link:nth-child(3) { animation-delay: 0.86s; }
+        .resource-link:nth-child(4) { animation-delay: 0.94s; }
+
+        .resource-link:hover {
+            background: var(--green-pale);
+            border-color: var(--green-soft);
+        }
+
+        .resource-num {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--green-pale);
+            background: var(--green-deep);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .resource-info { flex: 1; min-width: 0; }
+
+        .resource-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .resource-desc {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 32px;
+            border-top: 1px solid var(--green-pale);
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            animation: fadeUp 0.7s ease 1s both;
+        }
+
+        .quote {
+            font-family: 'Noto Serif TC', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--earth);
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="site-badge">🌿 NATIONAL PRIMARY SCHOOL</div>
+        <div class="leaf-icon">🌱</div>
+        <h1>時光草地</h1>
+        <p class="tagline">陪孩子慢慢長大｜國小教育隨筆與資源分享<br><strong>五年級下學期期末衝刺</strong>，從這裡開始。</p>
+    </header>
+
+    <div class="divider">
+        <span class="divider-text">📝 期末考題庫練習</span>
+    </div>
+
+    <p class="section-title">🎯 點擊科目，開始隨機模擬測驗</p>
+
+    <div class="cards-grid">
+        <a class="quiz-card" href="康軒版數學五年級下學期期末考題庫.html">
+            <span class="card-icon">🔢</span>
+            <div class="card-subject">數學科</div>
+            <div class="card-version">康軒版</div>
+            <p class="card-desc">分數乘法、柱體體積、比率百分比、生活大單位、折線圖——200題隨機抽20題。</p>
+            <div class="card-arrow">→</div>
+        </a>
+
+        <a class="quiz-card" href="翰林版自然五年級下學期期末考題庫.html">
+            <span class="card-icon">🌿</span>
+            <div class="card-subject">自然科</div>
+            <div class="card-version">翰林版</div>
+            <p class="card-desc">植物構造、聲音與光、環境與生態——針對期末考重點實驗與概念進行隨機抽題。</p>
+            <div class="card-arrow">→</div>
+        </a>
+
+        <a class="quiz-card" href="南一版社會五年級下學期期末考題庫.html">
+            <span class="card-icon">🗺️</span>
+            <div class="card-subject">社會科</div>
+            <div class="card-version">南一版</div>
+            <p class="card-desc">台灣史、民主政治、全球化與環境——精選重要章節，加強記憶與邏輯判斷。</p>
+            <div class="card-arrow">→</div>
+        </a>
+
+        <a class="quiz-card" href="翰林版國語五年級下學期期末考題庫.html">
+            <span class="card-icon">📖</span>
+            <div class="card-subject">國語科</div>
+            <div class="card-version">翰林版</div>
+            <p class="card-desc">字音字形、成語運用、修辭句型與課文理解——180題豐富題庫隨機出題。</p>
+            <div class="card-arrow">→</div>
+        </a>
+    </div>
+
+    <div class="divider">
+        <span class="divider-text">📚 精選學習資源</span>
+    </div>
+
+    <div class="resources-grid">
+        <a class="resource-link" href="https://v3.rcb.moe.edu.tw/" target="_blank">
+            <div class="resource-num">01</div>
+            <div class="resource-info">
+                <div class="resource-name">教育部數位資源</div>
+                <div class="resource-desc">多元數位學習與自由軟體，輔助高年級課後自主延伸學習。</div>
+            </div>
+        </a>
+        <a class="resource-link" href="https://www.ntpc.edu.tw/" target="_blank">
+            <div class="resource-num">02</div>
+            <div class="resource-info">
+                <div class="resource-name">新北市教育資源網</div>
+                <div class="resource-desc">在地豐富的親師生平台與數位學習評量資訊。</div>
+            </div>
+        </a>
+        <a class="resource-link" href="https://www.ner.gov.tw/" target="_blank">
+            <div class="resource-num">03</div>
+            <div class="resource-info">
+                <div class="resource-name">教育廣播電台</div>
+                <div class="resource-desc">適合五年級聽力與語文素養拓展，用聲音啟發跨領域思考。</div>
+            </div>
+        </a>
+        <a class="resource-link" href="https://www.naer.edu.tw/" target="_blank">
+            <div class="resource-num">04</div>
+            <div class="resource-info">
+                <div class="resource-name">國家教育研究院</div>
+                <div class="resource-desc">掌握核心素養與教科書標準架構，了解高年級評量方向。</div>
+            </div>
+        </a>
+    </div>
+
+    <footer>
+        <p class="quote">「教育不是灌滿一桶水，而是點燃一把火。」</p>
+        <p>© 2026 時光草地｜個人教育隨筆空間. All rights reserved.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
